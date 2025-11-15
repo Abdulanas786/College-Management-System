@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        body{
+           background: #ecf4fe;
+        }
+        input{
+            display: none;
+        }
+        .container{
+            width: 100%;
+            text-align: center;
+        }
+        h1{
+            font-weight: normal;
+            font-size: 35px;
+            position: relative;
+            margin: 40px 0;
+        }
+        h1::before{
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: crimson;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: animate 4s linear infinite;
+        }
+        @keyframes animate{
+            0%{
+                width: 100px;
+            }
+            50%{
+                width: 200px;
+            }
+            100%{
+                width: 100px;
+            }
+        }
+        .top-content{
+            background-color: rgb(243, 243, 243);
+            width: 90%;
+            margin: 0 auto 20px auto;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            border-radius: 5px;
+            box-shadow: 3px 3px 5px lightgray;
+        }
+        h3{
+            height: 100%;
+            background-color: rgba(221, 221, 221);
+            line-height: 60px;
+            padding: 0 50px;
+            color: black;
+        }
+        .top-content h3::after{
+            content: '';
+            width: 0%;
+            height: 2px;
+            background-color: #f44366;
+            display: block;
+            margin: auto;
+            transition: 0.5s;
+        }
+        .top-content h3:hover::after{
+            width: 100%;
+        }
+        .top-content a{
+            text-decoration: none;
+            color: black;
+        }
+        label{
+            display: inline-block;
+            height: 100%;
+            margin: 0 20px;
+            line-height: 60px;
+            font-size: 18px;
+            color: gray;
+            cursor: pointer;
+            transition: color 0.5s;
+        }
+        label:hover{
+            color: black;
+        }
+        .photo-gallery{
+            width: 90%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-gap: 20px;
+        }
+        .pic{
+            position: relative;
+            height: 230px;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+        .pic img{
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            transition: 0.5s;
+        }
+        .pic img:hover{
+            transform: scale(0.8) rotate(-15deg);
+            border-radius: 20px;
+            box-shadow: 0 32px 65px rgba(68,77,136,0.2);
+        }
+        .full-image{
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.9);
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .full-image img{
+            width: 90%;
+            max-width: 500px;
+        }
+        .full-image span{
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+        #check1:checked ~ .container .photo-gallery .pic{
+            opacity: 1;
+            transform: scale(1);
+            position: relative;
+            transition: 0.5s;
+        }
+        #check2:checked ~ .container .photo-gallery .library{
+            transform: scale(1);
+            opacity: 1;
+            position: relative;
+        }
+        #check2:checked ~ .container .photo-gallery .ganesha.hall,
+        #check2:checked ~ .container .photo-gallery .labs{
+            opacity: 0;
+            transform: scale(0);
+            position: absolute;
+            transition: 0s;
+        }
+        #check3:checked ~ .container .photo-gallery .labs{
+            transform: scale(1);
+            opacity: 1;
+            position: relative;
+        }
+        #check3:checked ~ .container .photo-gallery .ganesha.hall,
+        #check3:checked ~ .container .photo-gallery .library{
+            opacity: 0;
+            transform: scale(0);
+            position: absolute;
+            transition: 0s;
+        }
+        #check4:checked ~ .container .photo-gallery .ganesha.hall{
+            transform: scale(1);
+            opacity: 1;
+            position: relative;
+        }
+        #check4:checked ~ .container .photo-gallery .library,
+        #check4:checked ~ .container .photo-gallery .labs{
+            opacity: 0;
+            transform: scale(0);
+            position: absolute;
+            transition: 0s;
+        }
+    </style>
+</head>
+<body>
+   
+    <input type="radio" name="Photos" id="check1" checked>
+    <input type="radio" name="Photos" id="check2">
+    <input type="radio" name="Photos" id="check3">
+    <input type="radio" name="Photos" id="check4">
+
+    <div class="container">
+        <h1>Our Photo Gallery</h1>
+        <div class="top-content">
+            <h3><a href="index.html">Photo Gallery</a></h3>
+            <label for="check1">All Photos</label>
+            <label for="check2">Library Photos</label>
+            <label for="check3">Labs Photos</label>
+            <label for="check4">Ganesha Hall Photos</label>
+        </div>
+        <div class="photo-gallery">
+            <div class="pic library">
+                <img src="Library-1.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic labs">
+                <img src="Lab-1.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic ganesha hall">
+                <img src="Hall-1.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic library">
+                <img src="Library-5.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic labs">
+                <img src="Lab-2.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic ganesha hall">
+                <img src="Hall-2.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic library">
+                <img src="Library-2.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic labs">
+                <img src="Lab-3.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic ganesha hall">
+                <img src="Hall-3.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic library">
+                <img src="Library-3.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic labs">
+                <img src="Lab-4.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic ganesha hall">
+                <img src="Hall-4.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic library">
+                <img src="Library-4.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic labs">
+                <img src="Lab-5.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic library">
+                <img src="Library-6.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic labs">
+                <img src="Lab-6.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic labs">
+                <img src="Lab-7.jpg" onclick="openFullImg(this.src)">
+            </div>
+            <div class="pic labs">
+                <img src="Lab-8.jpg" onclick="openFullImg(this.src)">
+            </div>
+        </div>
+    </div>
+    <div class="full-image" id="fullImgBox">
+        <img src="Library-1.jpg" id="fullImg">
+        <span onclick="closeFullImg()">X</span>
+    </div>
+    <script>
+        var fullImgBox = document.getElementById("fullImgBox");
+        var fullImg = document.getElementById("fullImg");
+
+        function openFullImg(pic){
+            fullImgBox.style.display = "flex";
+            fullImg.src = pic;
+        }
+        function closeFullImg(){
+            fullImgBox.style.display = "none";
+        }
+    </script>
+</body>
+</html>
